@@ -165,9 +165,45 @@
       .pvisual{min-height:320px}
       .shot img{height:260px}
     }
-  </style>
+  
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .account-wrap{position:relative}
+  .account-btn{padding:8px 12px;gap:10px;min-width:auto}
+  .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#dff6ff;background:linear-gradient(180deg,#1a7cff,#0f4ea8);border:1px solid #53d8ff66;overflow:hidden;background-size:cover;background-position:center;flex:0 0 auto}
+  .account-menu{position:absolute;right:0;top:calc(100% + 10px);width:290px;background:rgba(10,16,30,.96);border:1px solid #24365a;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:10px;display:none;backdrop-filter:blur(10px);z-index:50}
+  .account-menu.show{display:block}
+  .account-menu-head{padding:10px 10px 12px;border-bottom:1px solid #1d2c47;margin-bottom:8px}
+  .account-menu-name{font-weight:800;font-size:14px;color:#eef4ff}
+  .account-menu-sub{font-size:12px;color:#8fa3c4;margin-top:4px;line-height:1.45}
+  .account-item{display:block;padding:10px;border-radius:10px;color:#d8e6ff;text-decoration:none;font-size:13px}
+  .account-item:hover{background:rgba(56,224,255,.08);color:#fff}
+  .account-item.muted-item{color:#8fa3c4}
+  /* entry gate */
+  .gate{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,14,.72);backdrop-filter:blur(8px)}
+  .gate.show{display:flex}
+  .gate-card{width:min(520px,100%);background:linear-gradient(180deg,#101a30,#0a1120);border:1px solid #28406a;border-radius:20px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .gate-card h2{margin:0 0 8px;font-size:24px;color:#fff}
+  .gate-card p{margin:0 0 18px;color:#9fb0ca;line-height:1.6;font-size:14px}
+  .gate-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .gate-note{margin-top:14px;font-size:12px;color:#7f93b3}
+  @media (max-width:980px){.nav-actions .btn-primary.buy-desktop{display:none}}
+</style>
 </head>
 <body>
+
+  <div class="gate" id="entryGate" aria-hidden="true">
+    <div class="gate-card">
+      <div class="pill" style="margin-bottom:12px;display:inline-flex"><span class="dot"></span> KMR EXTERNAL</div>
+      <h2>Bienvenido a KMR</h2>
+      <p>Inicia sesi?n con Discord para comprar y recibir tu key autom?ticamente. Si solo quieres ver la web, entra como invitado.</p>
+      <div class="gate-actions">
+        <a class="btn btn-primary" id="gateLogin" href="#">Iniciar sesi?n con Discord</a>
+        <button class="btn btn-ghost" id="gateGuest" type="button">Entrar como invitado</button>
+      </div>
+      <div class="gate-note">Para comprar es obligatorio iniciar sesi?n con Discord (as? vinculamos tu key a tu cuenta).</div>
+    </div>
+  </div>
+
     <style id="kmrFx">
     #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
     body > *:not(#bgCanvas){position:relative;z-index:1}
@@ -186,7 +222,24 @@
         <a href="#producto">Producto</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary" href="comprar.html">Comprar ahora</a>
+      <div class="nav-actions">
+        <div class="account-wrap">
+          <button class="btn btn-ghost account-btn" id="accountBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="avatar" id="accountAvatar">?</span>
+            <span id="accountLabel">Ingresar</span>
+          </button>
+          <div class="account-menu" id="accountMenu" role="menu">
+            <div class="account-menu-head">
+              <div class="account-menu-name" id="accountMenuName">Invitado</div>
+              <div class="account-menu-sub" id="accountMenuSub">Mira la web tranquilo. Para comprar, inicia sesi?n con Discord.</div>
+            </div>
+            <a class="account-item" id="accountLogin" href="#">Iniciar sesi?n con Discord</a>
+            <a class="account-item" id="accountPanel" href="https://kmr-keys.joaquincamposvega.workers.dev/cuenta" target="_blank" rel="noopener">Mi panel / mis keys</a>
+            <a class="account-item muted-item" id="accountLogout" href="#">Cerrar sesi?n</a>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="comprar.html">Comprar ahora</a>
+      </div>
     </div>
   </header>
   <main id="inicio" class="hero">
@@ -474,5 +527,63 @@
   tick();
 })();
 </script>
+
+      <script>
+  (function(){
+    var WORKER = 'https://kmr-keys.joaquincamposvega.workers.dev';
+    var btn = document.getElementById('accountBtn');
+    var menu = document.getElementById('accountMenu');
+    var label = document.getElementById('accountLabel');
+    var avatar = document.getElementById('accountAvatar');
+    var nameEl = document.getElementById('accountMenuName');
+    var subEl = document.getElementById('accountMenuSub');
+    var login = document.getElementById('accountLogin');
+    var logout = document.getElementById('accountLogout');
+    var panel = document.getElementById('accountPanel');
+    var gate = document.getElementById('entryGate');
+    var gateLogin = document.getElementById('gateLogin');
+    var gateGuest = document.getElementById('gateGuest');
+    function setGuest(){
+      if(label) label.textContent = 'Ingresar';
+      if(avatar){ avatar.textContent = '?'; avatar.style.backgroundImage = ''; }
+      if(nameEl) nameEl.textContent = 'Invitado';
+      if(subEl) subEl.textContent = 'Mira la web tranquilo. Para comprar y ver tu key, inicia sesi?n con Discord.';
+      if(login) login.style.display = 'block';
+      if(logout) logout.style.display = 'none';
+      if(panel) panel.href = WORKER + '/cuenta';
+    }
+    function setUser(u){
+      var name = u.username || ('Discord ' + u.discord_id);
+      if(label) label.textContent = name.length > 14 ? name.slice(0,14)+'?' : name;
+      if(nameEl) nameEl.textContent = name;
+      if(subEl) subEl.textContent = 'Sesi?n activa. Puedes comprar y ver tu key en el panel.';
+      if(login) login.style.display = 'none';
+      if(logout) logout.style.display = 'block';
+      if(panel) panel.href = WORKER + '/cuenta';
+      if(avatar && u.avatar && u.discord_id){
+        avatar.textContent='';
+        avatar.style.backgroundImage = 'url(https://cdn.discordapp.com/avatars/'+u.discord_id+'/'+u.avatar+'.png?size=64)';
+      } else if(avatar) {
+        avatar.style.backgroundImage='';
+        avatar.textContent = (name||'?').trim().charAt(0).toUpperCase();
+      }
+    }
+    var here = location.origin + location.pathname + location.search;
+    var loginUrl = WORKER + '/api/discord/login?next=' + encodeURIComponent(here);
+    if(login) login.href = loginUrl;
+    if(gateLogin) gateLogin.href = loginUrl;
+    if(logout){ logout.href = WORKER + '/api/logout'; logout.addEventListener('click', function(e){ e.preventDefault(); fetch(WORKER + '/api/logout', {method:'POST', credentials:'include'}).finally(function(){ try{localStorage.removeItem('kmr_guest');}catch(err){} location.reload(); }); }); }
+    if(gateGuest) gateGuest.addEventListener('click', function(){ try{localStorage.setItem('kmr_guest','1');}catch(e){} if(gate) gate.classList.remove('show'); });
+    if(btn && menu){
+      btn.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('show'); btn.setAttribute('aria-expanded', menu.classList.contains('show')?'true':'false'); });
+      document.addEventListener('click', function(){ menu.classList.remove('show'); btn.setAttribute('aria-expanded','false'); });
+    }
+    setGuest();
+    fetch(WORKER + '/api/me', {credentials:'include'}).then(function(r){return r.json()}).then(function(d){
+      if(d && d.logged && d.user){ setUser(d.user); try{localStorage.removeItem('kmr_guest');}catch(e){} if(gate) gate.classList.remove('show'); }
+      else { setGuest(); var guest=false; try{ guest = localStorage.getItem('kmr_guest')==='1'; }catch(e){} var params=new URLSearchParams(location.search); if(params.get('connected')==='1'){ if(gate) gate.classList.remove('show'); } else if(gate && !guest) { gate.classList.add('show'); } }
+    }).catch(function(){ setGuest(); var guest=false; try{ guest = localStorage.getItem('kmr_guest')==='1'; }catch(e){} if(gate && !guest) gate.classList.add('show'); });
+  })();
+  </script>
 </body>
 </html>

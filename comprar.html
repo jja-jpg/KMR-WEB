@@ -133,10 +133,10 @@
           <div class="side-divider"></div>
           <div class="discord-box">
             <div class="label">Cuenta / Discord</div>
-            <div class="small">Conecta tu Discord para vincular tu compra, ver tu key y pedir reset HWID desde tu panel.</div>
+            <div class="small">Puedes ver los planes como invitado. <b style="color:#dff1ff">Para comprar debes iniciar sesi?n con Discord</b> (as? se vincula y entrega tu key autom?ticamente).</div>
             <div class="discord-actions">
-              <a class="btn btn-primary btn-sm btn-full" id="loginDiscordBtn" href="https://kmr-keys.joaquincamposvega.workers.dev/api/discord/login">Conectar con Discord</a>
-              <a class="btn btn-ghost btn-sm btn-full" href="https://kmr-keys.joaquincamposvega.workers.dev/cuenta" target="_blank" rel="noopener">Mi panel</a>
+              <a class="btn btn-primary btn-sm btn-full" id="loginDiscordBtn" href="https://kmr-keys.joaquincamposvega.workers.dev/api/discord/login">Iniciar sesi?n con Discord</a>
+              <a class="btn btn-ghost btn-sm btn-full" href="https://kmr-keys.joaquincamposvega.workers.dev/cuenta" target="_blank" rel="noopener">Mi panel / mis keys</a>
             </div>
             <div class="linked" id="discordStatus"></div>
             <div class="small" style="margin-top:10px;color:#6f84a6">Al conectar, tu cuenta queda registrada para entrega de key y soporte.</div>
@@ -218,6 +218,7 @@
         // checkout via worker (crea orden + redirige a MP). fallback al link directo.
         qs('payBtn').href = WORKER + '/api/checkout?plan=' + encodeURIComponent(p.key);
         qs('payBtn').textContent = 'Ir a pagar (' + p.name + ')';
+      qs('payBtn').title = 'Se te pedir? iniciar sesi?n con Discord antes de pagar';
         qs('payBtn').setAttribute('data-fallback', p.link);
         renderFeatures(p.features);
         qsa('[data-plan]').forEach(function(el){ var active = el.getAttribute('data-plan')===p.key; el.classList.toggle('active', active); var pick = el.querySelector('.pick'); if(pick) pick.textContent = active ? 'Seleccionado' : 'Seleccionar'; });
@@ -233,9 +234,19 @@
         if(v){ status.textContent='Discord conectado: '+v; status.style.color='#8ff2cf'; qs('sumDiscord').textContent=v; }
         else { status.textContent='No conectado. Conecta tu Discord para entrega autom?tica.'; status.style.color='#8fa3c4'; qs('sumDiscord').textContent='No conectado'; }
         // confirmar sesi?n real en worker (auto-login si ya registr?)
-        fetch(WORKER + '/api/me', {credentials:'include'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-          if(d && d.user){ var name = d.user.discord_name || d.user.email || ('Discord ' + d.user.discord_id); try{ localStorage.setItem('kmr_discord', name); }catch(e){} status.textContent='Conectado: '+name; status.style.color='#8ff2cf'; qs('sumDiscord').textContent=name; if(qs('loginDiscordBtn')){ qs('loginDiscordBtn').textContent='Conectado ?'; qs('loginDiscordBtn').href=WORKER+'/cuenta'; } }
-        }).catch(function(){});
+    fetch(WORKER + '/api/me', {credentials:'include'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(d && d.logged && d.user){
+        var name = d.user.username || d.user.discord_name || d.user.email || ('Discord ' + d.user.discord_id);
+        try{ localStorage.setItem('kmr_discord', name); }catch(e){}
+        status.textContent='Conectado como ' + name + '. Ya puedes comprar y la key se vincula a esta cuenta.';
+        status.style.color='#76e8b0';
+        btn.textContent='Sesi?n: ' + (name.length>16?name.slice(0,16)+'?':name);
+        btn.classList.remove('btn-primary'); btn.classList.add('btn-ghost');
+      } else {
+        status.textContent='Est?s como invitado. Para comprar debes iniciar sesi?n con Discord.';
+        status.style.color='#8fb0ff';
+      }
+    }).catch(function(){ status.textContent='Est?s como invitado. Para comprar debes iniciar sesi?n con Discord.'; });
       }
       var hash=(location.hash||'').toLowerCase(); var match=hash.match(/plan=(daily|weekly|monthly|lifetime)/);
       selectPlan(match ? match[1] : 'daily', false);
