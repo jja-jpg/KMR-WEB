@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprar KMR External - Elige tu plan y paga seguro con Mercado Pago.">
+  <title>Comprar - KMR External</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050a14;--bg2:#08111f;--panel:#0b1628;--panel2:#0f1d33;--border:#193152;--border2:#26466f;--accent:#2f8cff;--cyan:#38e0ff;--text:#eaf1ff;--muted:#7f93b3;--danger:#ff4d6d;--ok:#2ee6a6;--glow:0 0 40px rgba(47,140,255,.25);}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .bgfx{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% 10%, rgba(47,140,255,.22), transparent 60%),radial-gradient(700px 420px at 85% 20%, rgba(56,224,255,.12), transparent 60%),radial-gradient(800px 500px at 50% 100%, rgba(47,140,255,.10), transparent 65%),linear-gradient(180deg,#050a14 0%, #070e1b 45%, #050a14 100%);}
+    .bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(47,140,255,.035) 1px, transparent 1px),linear-gradient(90deg,rgba(47,140,255,.035) 1px, transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 100%);opacity:.7}
+    .wrap{width:min(1240px, calc(100% - 48px));margin:0 auto}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,10,20,.72);border-bottom:1px solid rgba(47,140,255,.12)}
+    .navin{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
+    .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#1456c7);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(56,224,255,.25), 0 8px 24px rgba(47,140,255,.35);font-size:18px}
+    .brand span b{color:var(--cyan)}
+    .nav-right{display:flex;align-items:center;gap:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid transparent;transition:.2s ease;cursor:pointer;white-space:nowrap}
+    .btn-primary{background:linear-gradient(180deg,#3a95ff,#2477e6);color:#fff;box-shadow:0 8px 28px rgba(47,140,255,.32)}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 34px rgba(47,140,255,.42)}
+    .btn-ghost{background:rgba(47,140,255,.06);border-color:rgba(47,140,255,.35);color:#dcebff}
+    .btn-ghost:hover{background:rgba(47,140,255,.12);border-color:rgba(56,224,255,.45)}
+    .btn-full{width:100%}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(47,140,255,.10);border:1px solid rgba(47,140,255,.28);color:#bfe0ff;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(46,230,166,.12)}
+    .page{padding:34px 0 60px}
+    .pagehead{margin-bottom:26px}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px}
+    h1{margin:0 0 10px;font-size:clamp(30px,4.5vw,50px);line-height:1.05;letter-spacing:-1.2px;font-weight:900}
+    h1 .grad{background:linear-gradient(90deg,#9fd2ff,#38e0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{margin:0;color:var(--muted);font-size:16px;line-height:1.75;max-width:760px}
+    .shop{display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start}
+    .card{background:linear-gradient(180deg,rgba(14,25,44,.9),rgba(10,18,33,.9));border:1px solid rgba(47,140,255,.16);border-radius:18px;padding:24px}
+    .side{position:sticky;top:96px}
+    .side h3{margin:0 0 6px;font-size:16px;font-weight:800}
+    .side p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.7}
+    .plan-nav{display:grid;gap:10px}
+    .plan-nav button{width:100%;text-align:left;padding:14px 14px;border-radius:12px;border:1px solid rgba(47,140,255,.16);background:rgba(47,140,255,.04);color:#d7e7ff;font-family:inherit;cursor:pointer;transition:.2s ease;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .plan-nav button:hover{border-color:rgba(56,224,255,.35);background:rgba(47,140,255,.08)}
+    .plan-nav button.active{border-color:rgba(56,224,255,.55);background:linear-gradient(90deg,rgba(47,140,255,.22),rgba(47,140,255,.06));box-shadow:0 0 0 1px rgba(56,224,255,.12) inset}
+    .plan-nav .name{display:block;font-size:14px;font-weight:800;color:#eef5ff}
+    .plan-nav .meta{display:block;font-size:11px;color:#8ea5c8;margin-top:3px;font-weight:600}
+    .plan-nav .price-tag{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap}
+    .side-divider{height:1px;background:rgba(47,140,255,.14);margin:18px 0}
+    .discord-box{padding:16px;border-radius:14px;background:rgba(47,140,255,.05);border:1px solid rgba(47,140,255,.14)}
+    .discord-box .label{font-size:12px;font-weight:800;color:#dcebff;margin-bottom:6px}
+    .discord-box .small{font-size:12px;color:#8fa3c4;line-height:1.65;margin-bottom:12px}
+    .discord-box input{width:100%;background:#0a1324;color:var(--text);border:1px solid #26466f;border-radius:10px;padding:11px 12px;font-size:13px;outline:none;margin-bottom:10px;font-family:inherit}
+    .discord-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,224,255,.12)}
+    .discord-actions{display:grid;gap:8px}
+    .btn-sm{padding:10px 14px;font-size:13px}
+    .linked{margin-top:10px;font-size:12px;color:#8ff2cf;min-height:18px}
+    .main{display:grid;gap:20px}
+    .selected-plan{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+    .plan-badge{display:inline-flex;align-self:flex-start;padding:7px 12px;border-radius:8px;background:rgba(47,140,255,.14);border:1px solid rgba(56,224,255,.28);color:#bfe8ff;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
+    .plan-title{margin:0;font-size:38px;font-weight:900;letter-spacing:-1px}
+    .plan-title .grad{background:linear-gradient(90deg,#9fd2ff,#38e0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .plan-sub{margin:10px 0 0;color:#a9bdd8;font-size:15px;line-height:1.75}
+    .plan-price{margin:24px 0 8px;font-size:48px;font-weight:900;letter-spacing:-1.5px}
+    .plan-price small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0}
+    .plist{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+    .plist li{display:flex;align-items:flex-start;gap:12px;color:#cfe0f7;font-size:14px;line-height:1.6}
+    .check{width:20px;min-width:20px;height:20px;border-radius:6px;background:rgba(47,140,255,.14);border:1px solid rgba(56,224,255,.28);display:grid;place-items:center;color:var(--cyan);margin-top:1px}
+    .buy-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .note{margin-top:16px;font-size:12px;color:#6f84a6;line-height:1.75}
+    .note a{color:#9fd2ff;text-decoration:underline}
+    .summary{padding:28px}
+    .summary h3{margin:0 0 16px;font-size:20px;font-weight:900}
+    .sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(47,140,255,.10);font-size:14px}
+    .sum-row:last-of-type{border-bottom:0}
+    .sum-row .k{color:var(--muted)}
+    .sum-row .v{color:#eef5ff;font-weight:700;text-align:right}
+    .sum-total{margin-top:16px;padding-top:16px;border-top:1px solid rgba(47,140,255,.16);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+    .sum-total .k{color:#c9d8ef;font-size:14px;font-weight:700}
+    .sum-total .v{font-size:34px;font-weight:900;color:#fff;letter-spacing:-1px}
+    .how{margin-top:22px;padding:18px;border-radius:14px;background:rgba(47,140,255,.05);border:1px solid rgba(47,140,255,.12)}
+    .how h4{margin:0 0 10px;font-size:14px;font-weight:800;color:#eaf1ff}
+    .how ol{margin:0;padding-left:18px;color:#a9bdd8;font-size:13px;line-height:1.9}
+    .all-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .mini{padding:20px;cursor:pointer}
+    .mini.active{border-color:rgba(56,224,255,.5);box-shadow:0 0 0 1px rgba(56,224,255,.18), 0 14px 40px rgba(47,140,255,.14)}
+    .mini .mn{font-size:18px;font-weight:900;margin-bottom:4px}
+    .mini .md{font-size:12px;color:var(--muted);margin-bottom:14px;min-height:34px;line-height:1.6}
+    .mini .mp{font-size:26px;font-weight:900;color:#fff}
+    .mini .mp small{font-size:12px;color:var(--muted);font-weight:700}
+    .mini .pick{margin-top:14px;font-size:12px;font-weight:800;color:#9fd2ff}
+    footer{padding:30px 0 44px;border-top:1px solid rgba(47,140,255,.12);margin-top:10px}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot .copy{color:#6f84a6;font-size:13px}
+    .foot .flinks{display:flex;gap:18px;color:#9fb2cf;font-size:13px;font-weight:600}
+    @media (max-width: 1100px){.selected-plan{grid-template-columns:1fr}.all-plans{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 860px){.shop{grid-template-columns:1fr}.side{position:static}}
+    @media (max-width: 620px){.all-plans{grid-template-columns:1fr}.plan-title{font-size:30px}.plan-price{font-size:40px}}
+  </style>
+</head>
+<body>
+    <style id="kmrFx">
+    #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+    body > *:not(#bgCanvas){position:relative;z-index:1}
+  </style>
+  <canvas id="bgCanvas"></canvas>
+  <div class="bgfx" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="index.html"><div class="logo">K</div><span>KMR <b>EXTERNAL</b></span></a>
+      <div class="nav-right"><a class="btn btn-ghost" href="index.html">Volver al inicio</a></div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="wrap">
+      <div class="pagehead">
+        <div class="eyebrow">Comprar</div>
+        <h1>Elige tu plan <span class="grad">KMR External</span></h1>
+        <p class="lead">Selecciona la modalidad que quieres, paga seguro con Mercado Pago y recibe tu key. Después de pagar, abre ticket en Discord con tu comprobante para que te entreguemos la key.</p>
+      </div>
+      <div class="shop">
+        <aside class="card side">
+          <h3>Modalidades</h3>
+          <p>Selecciona un plan para ver el precio y continuar al pago.</p>
+          <div class="plan-nav" id="planNav">
+            <button type="button" class="active" data-plan="daily"><span><span class="name">Key Diaria</span><span class="meta">24 horas de acceso</span></span><span class="price-tag">$600</span></button>
+            <button type="button" data-plan="weekly"><span><span class="name">Key Semanal</span><span class="meta">7 días de acceso</span></span><span class="price-tag">$2.300</span></button>
+            <button type="button" data-plan="monthly"><span><span class="name">Key Mensual</span><span class="meta">30 días de acceso</span></span><span class="price-tag">$4.000</span></button>
+            <button type="button" data-plan="lifetime"><span><span class="name">Key Lifetime</span><span class="meta">Acceso de por vida</span></span><span class="price-tag">$6.000</span></button>
+          </div>
+          <div class="side-divider"></div>
+          <div class="discord-box">
+            <div class="label">Cuenta / Discord</div>
+            <div class="small">Conecta tu Discord para vincular tu compra, ver tu key y pedir reset HWID desde tu panel.</div>
+            <div class="discord-actions">
+              <a class="btn btn-primary btn-sm btn-full" id="loginDiscordBtn" href="https://kmr-keys.joaquincamposvega.workers.dev/api/discord/login">Conectar con Discord</a>
+              <a class="btn btn-ghost btn-sm btn-full" href="https://kmr-keys.joaquincamposvega.workers.dev/cuenta" target="_blank" rel="noopener">Mi panel</a>
+            </div>
+            <div class="linked" id="discordStatus"></div>
+            <div class="small" style="margin-top:10px;color:#6f84a6">Al conectar, tu cuenta queda registrada para entrega de key y soporte.</div>
+          </div>
+        </aside>
+        <section class="main">
+          <div class="selected-plan">
+            <div class="card">
+              <div class="plan-badge" id="planBadge">KMR External</div>
+              <h2 class="plan-title" id="planTitle">Key <span class="grad">Diaria</span></h2>
+              <p class="plan-sub" id="planDesc">Acceso por 24 horas. Ideal para probar KMR External con todas sus funciones.</p>
+              <div class="plan-price"><span id="planPrice">$600</span> <small id="planPeriod">/ 1 día</small></div>
+              <ul class="plist" id="planFeatures"></ul>
+              <div class="buy-actions">
+                <a class="btn btn-primary" id="payBtn" href="https://mpago.la/25kaHVn" target="_blank" rel="noopener">Ir a pagar</a>
+                <a class="btn btn-ghost" href="https://discord.gg/kmrshop" target="_blank" rel="noopener">Abrir ticket en Discord</a>
+              </div>
+              <div class="note">Al pagar se abrirá Mercado Pago en otra pestaña. Después envía tu comprobante por <a href="https://discord.gg/kmrshop" target="_blank" rel="noopener">Discord</a> para recibir tu key. La key se vincula a tu HWID en la primera activación.</div>
+            </div>
+            <div class="card summary">
+              <h3>Resumen</h3>
+              <div class="sum-row"><span class="k">Producto</span><span class="v">KMR External</span></div>
+              <div class="sum-row"><span class="k">Plan</span><span class="v" id="sumPlan">Key Diaria</span></div>
+              <div class="sum-row"><span class="k">Duración</span><span class="v" id="sumDuration">1 día</span></div>
+              <div class="sum-row"><span class="k">Método</span><span class="v">Mercado Pago</span></div>
+              <div class="sum-row"><span class="k">Discord</span><span class="v" id="sumDiscord">No vinculado</span></div>
+              <div class="sum-total"><span class="k">Total</span><span class="v" id="sumTotal">$600</span></div>
+              <div class="how">
+                <h4>Cómo comprar</h4>
+                <ol>
+                  <li>Elige tu modalidad.</li>
+                  <li>Haz clic en <b>Ir a pagar</b> (Mercado Pago).</li>
+                  <li>Envía el comprobante por Discord.</li>
+                  <li>Recibes tu key y la activas en el loader.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="all-plans">
+            <div class="card mini active" data-plan="daily"><div class="mn">1 Día</div><div class="md">Prueba rápida por 24 horas.</div><div class="mp">$600 <small>CLP</small></div><div class="pick">Seleccionado</div></div>
+            <div class="card mini" data-plan="weekly"><div class="mn">1 Semana</div><div class="md">7 días completos para jugar.</div><div class="mp">$2.300 <small>CLP</small></div><div class="pick">Seleccionar</div></div>
+            <div class="card mini" data-plan="monthly"><div class="mn">1 Mes</div><div class="md">30 días, el más elegido.</div><div class="mp">$4.000 <small>CLP</small></div><div class="pick">Seleccionar</div></div>
+            <div class="card mini" data-plan="lifetime"><div class="mn">Lifetime</div><div class="md">Acceso permanente, un solo pago.</div><div class="mp">$6.000 <small>CLP</small></div><div class="pick">Seleccionar</div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div class="brand"><div class="logo">K</div><span>KMR <b>EXTERNAL</b></span></div>
+      <div class="flinks"><a href="index.html">Inicio</a><a href="https://discord.gg/kmrshop" target="_blank" rel="noopener">Discord</a></div>
+      <div class="copy">© 2026 KMR External. No afiliado con FiveM, Cfx.re o Rockstar Games.</div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var DISCORD_INVITE = 'https://discord.gg/kmrshop';
+      var plans = {
+        daily:    { key:'daily',    badge:'Acceso 24 horas', name:'Diaria',   title:'Key <span class="grad">Diaria</span>',   desc:'Acceso por 24 horas. Ideal para probar KMR External con todas sus funciones.', price:'$600',   period:'/ 1 día',    duration:'1 día',      link:'https://mpago.la/25kaHVn', features:['Todas las funciones incluidas (ESP, Aimbot, Triggerbot, etc.)','Pago seguro con Mercado Pago','Entrega de key por Discord/correo al confirmar pago'] },
+        weekly:   { key:'weekly',   badge:'Acceso 7 días',  name:'Semanal',  title:'Key <span class="grad">Semanal</span>',  desc:'Acceso por 7 días completos para jugar con toda la ventaja de KMR External.',    price:'$2.300', period:'/ 7 días',   duration:'7 días',     link:'https://mpago.la/1GDMuYi', features:['Todas las funciones incluidas (ESP, Aimbot, Triggerbot, etc.)','Pago seguro con Mercado Pago','Entrega de key por Discord/correo al confirmar pago'] },
+        monthly:  { key:'monthly',  badge:'Más elegido',     name:'Mensual',  title:'Key <span class="grad">Mensual</span>',  desc:'Acceso por 30 días. El plan ideal si usas KMR External todos los días.',         price:'$4.000', period:'/ 30 días',  duration:'30 días',    link:'https://mpago.la/2dXk4NL', features:['Todas las funciones incluidas (ESP, Aimbot, Triggerbot, etc.)','Pago seguro con Mercado Pago','Soporte y entrega de key por Discord/correo'] },
+        lifetime: { key:'lifetime', badge:'Pago único',      name:'Lifetime', title:'Key <span class="grad">Lifetime</span>', desc:'Acceso permanente a KMR External. Pagas una vez y la key no vence.',             price:'$6.000', period:'/ lifetime', duration:'Permanente', link:'https://mpago.la/1a67vFu', features:['Todas las funciones incluidas (ESP, Aimbot, Triggerbot, etc.)','Pago seguro con Mercado Pago','Sin renovaciones ni vencimiento'] }
+      };
+      function qs(id){ return document.getElementById(id); }
+      function qsa(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+      function renderFeatures(items){ var html=''; for (var i=0;i<items.length;i++){ html += '<li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4 10-10"/></svg></span><span>'+items[i]+'</span></li>'; } qs('planFeatures').innerHTML = html; }
+      var WORKER = 'https://kmr-keys.joaquincamposvega.workers.dev';
+      function selectPlan(key, pushHash){
+        var p = plans[key] || plans.daily;
+        qs('planBadge').textContent = p.badge;
+        qs('planTitle').innerHTML = p.title;
+        qs('planDesc').textContent = p.desc;
+        qs('planPrice').textContent = p.price;
+        qs('planPeriod').textContent = p.period;
+        qs('sumPlan').textContent = 'Key ' + p.name;
+        qs('sumDuration').textContent = p.duration;
+        qs('sumTotal').textContent = p.price;
+        // checkout via worker (crea orden + redirige a MP). fallback al link directo.
+        qs('payBtn').href = WORKER + '/api/checkout?plan=' + encodeURIComponent(p.key);
+        qs('payBtn').textContent = 'Ir a pagar (' + p.name + ')';
+        qs('payBtn').setAttribute('data-fallback', p.link);
+        renderFeatures(p.features);
+        qsa('[data-plan]').forEach(function(el){ var active = el.getAttribute('data-plan')===p.key; el.classList.toggle('active', active); var pick = el.querySelector('.pick'); if(pick) pick.textContent = active ? 'Seleccionado' : 'Seleccionar'; });
+        if (pushHash){ try{ history.replaceState(null,'','#plan='+p.key); }catch(e){ location.hash='plan='+p.key; } }
+      }
+      qsa('[data-plan]').forEach(function(el){ el.addEventListener('click', function(){ selectPlan(el.getAttribute('data-plan'), true); }); });
+      var status = qs('discordStatus');
+      function loadDiscord(){
+        var p = new URLSearchParams(location.search);
+        var du = p.get('discord');
+        if(du){ try{ localStorage.setItem('kmr_discord', du); }catch(e){} history.replaceState(null,'',location.pathname+location.hash); }
+        var v=''; try{ v = localStorage.getItem('kmr_discord') || ''; }catch(e){}
+        if(v){ status.textContent='Discord conectado: '+v; status.style.color='#8ff2cf'; qs('sumDiscord').textContent=v; }
+        else { status.textContent='No conectado. Conecta tu Discord para entrega autom?tica.'; status.style.color='#8fa3c4'; qs('sumDiscord').textContent='No conectado'; }
+        // confirmar sesi?n real en worker (auto-login si ya registr?)
+        fetch(WORKER + '/api/me', {credentials:'include'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+          if(d && d.user){ var name = d.user.discord_name || d.user.email || ('Discord ' + d.user.discord_id); try{ localStorage.setItem('kmr_discord', name); }catch(e){} status.textContent='Conectado: '+name; status.style.color='#8ff2cf'; qs('sumDiscord').textContent=name; if(qs('loginDiscordBtn')){ qs('loginDiscordBtn').textContent='Conectado ?'; qs('loginDiscordBtn').href=WORKER+'/cuenta'; } }
+        }).catch(function(){});
+      }
+      var hash=(location.hash||'').toLowerCase(); var match=hash.match(/plan=(daily|weekly|monthly|lifetime)/);
+      selectPlan(match ? match[1] : 'daily', false);
+      loadDiscord();
+    })();
+  </script>
+<script>
+(function(){
+  var cv = document.getElementById('bgCanvas');
+  if(!cv){ cv = document.createElement('canvas'); cv.id='bgCanvas'; document.body.prepend(cv); }
+  var ctx = cv.getContext('2d');
+  var particles=[], W=0,H=0,mouse={x:-9999,y:-9999};
+  function resize(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
+  function init(){
+    particles=[];
+    var count=Math.min(90, Math.floor((W*H)/16000));
+    for(var i=0;i<count;i++) particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.6+.6});
+  }
+  window.addEventListener('resize', function(){ resize(); init(); });
+  window.addEventListener('mousemove', function(e){ mouse.x=e.clientX; mouse.y=e.clientY; });
+  window.addEventListener('mouseleave', function(){ mouse.x=-9999; mouse.y=-9999; });
+  resize(); init();
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    // glow where pointer is (no trail)
+    if(mouse.x>-5000){
+      var g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
+      g.addColorStop(0,'rgba(56,224,255,0.18)');
+      g.addColorStop(0.35,'rgba(47,140,255,0.10)');
+      g.addColorStop(1,'rgba(47,140,255,0)');
+      ctx.fillStyle=g; ctx.fillRect(mouse.x-180, mouse.y-180, 360, 360);
+    }
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      // subtle links between nearby particles only (not to mouse = no trail)
+      for(var j=i+1;j<particles.length;j++){
+        var q=particles[j], dx=p.x-q.x, dy=p.y-q.y, d=dx*dx+dy*dy;
+        if(d<130*130){ var a=1-d/(130*130); ctx.strokeStyle='rgba(56,224,255,'+(a*0.12)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+      }
+      ctx.fillStyle='rgba(127,215,255,'+(0.45+0.25*Math.sin(Date.now()/700+i))+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
