@@ -133,12 +133,12 @@
           <div class="side-divider"></div>
           <div class="discord-box">
             <div class="label">Cuenta / Discord</div>
-            <div class="small">Puedes ver los planes como invitado. <b style="color:#dff1ff">Para comprar debes iniciar sesi?n con Discord</b> (as? se vincula y entrega tu key autom?ticamente).</div>
+            <div class="small">Puedes ver los planes como invitado. <b style="color:#dff1ff">Para comprar debes iniciar sesión con Discord</b> (así se vincula y entrega tu key automáticamente).</div>
             <div class="discord-actions">
-              <a class="btn btn-primary btn-sm btn-full" id="loginDiscordBtn" href="https://kmr-keys.joaquincamposvega.workers.dev/api/discord/login">Iniciar sesi?n con Discord</a>
+              <a class="btn btn-primary btn-sm btn-full" id="loginDiscordBtn" href="https://kmr-keys.joaquincamposvega.workers.dev/api/discord/login">Iniciar sesión con Discord</a>
               <a class="btn btn-ghost btn-sm btn-full" href="https://kmr-keys.joaquincamposvega.workers.dev/cuenta" target="_blank" rel="noopener">Mi panel / mis keys</a>
             </div>
-            <div class="linked" id="discordStatus"></div>
+            <div class="linked" id="discordStatus">Estás como invitado. Para comprar inicia sesión con Discord.</div>
             <div class="small" style="margin-top:10px;color:#6f84a6">Al conectar, tu cuenta queda registrada para entrega de key y soporte.</div>
           </div>
         </aside>
@@ -218,38 +218,62 @@
         // checkout via worker (crea orden + redirige a MP). fallback al link directo.
         qs('payBtn').href = WORKER + '/api/checkout?plan=' + encodeURIComponent(p.key);
         qs('payBtn').textContent = 'Ir a pagar (' + p.name + ')';
-      qs('payBtn').title = 'Se te pedir? iniciar sesi?n con Discord antes de pagar';
+      qs('payBtn').title = 'Se te pedirá iniciar sesión con Discord antes de pagar';
         qs('payBtn').setAttribute('data-fallback', p.link);
+        if (typeof refreshLoginLink === 'function') refreshLoginLink();
         renderFeatures(p.features);
         qsa('[data-plan]').forEach(function(el){ var active = el.getAttribute('data-plan')===p.key; el.classList.toggle('active', active); var pick = el.querySelector('.pick'); if(pick) pick.textContent = active ? 'Seleccionado' : 'Seleccionar'; });
         if (pushHash){ try{ history.replaceState(null,'','#plan='+p.key); }catch(e){ location.hash='plan='+p.key; } }
       }
       qsa('[data-plan]').forEach(function(el){ el.addEventListener('click', function(){ selectPlan(el.getAttribute('data-plan'), true); }); });
       var status = qs('discordStatus');
+      var loginBtn = qs('loginDiscordBtn');
+      function currentPlanKey(){
+        var params = new URLSearchParams(location.search);
+        var pk = (params.get('plan') || '').toLowerCase();
+        var hash = (location.hash || '').toLowerCase();
+        var m = hash.match(/plan=(daily|weekly|monthly|lifetime)/);
+        if (plans[pk]) return pk;
+        if (m) return m[1];
+        return 'daily';
+      }
+      function refreshLoginLink(){
+        var pk = currentPlanKey();
+        if (loginBtn && loginBtn.getAttribute('data-logged') !== '1') {
+          var here = location.origin + location.pathname + '?plan=' + encodeURIComponent(pk);
+          loginBtn.href = WORKER + '/api/discord/login?next=' + encodeURIComponent(here);
+          loginBtn.textContent = 'Iniciar sesión con Discord';
+        }
+      }
       function loadDiscord(){
         var p = new URLSearchParams(location.search);
         var du = p.get('discord');
-        if(du){ try{ localStorage.setItem('kmr_discord', du); }catch(e){} history.replaceState(null,'',location.pathname+location.hash); }
-        var v=''; try{ v = localStorage.getItem('kmr_discord') || ''; }catch(e){}
-        if(v){ status.textContent='Discord conectado: '+v; status.style.color='#8ff2cf'; qs('sumDiscord').textContent=v; }
-        else { status.textContent='No conectado. Conecta tu Discord para entrega autom?tica.'; status.style.color='#8fa3c4'; qs('sumDiscord').textContent='No conectado'; }
-        // confirmar sesi?n real en worker (auto-login si ya registr?)
-    fetch(WORKER + '/api/me', {credentials:'include'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-      if(d && d.logged && d.user){
-        var name = d.user.username || d.user.discord_name || d.user.email || ('Discord ' + d.user.discord_id);
-        try{ localStorage.setItem('kmr_discord', name); }catch(e){}
-        status.textContent='Conectado como ' + name + '. Ya puedes comprar y la key se vincula a esta cuenta.';
-        status.style.color='#76e8b0';
-        btn.textContent='Sesi?n: ' + (name.length>16?name.slice(0,16)+'?':name);
-        btn.classList.remove('btn-primary'); btn.classList.add('btn-ghost');
-      } else {
-        status.textContent='Est?s como invitado. Para comprar debes iniciar sesi?n con Discord.';
-        status.style.color='#8fb0ff';
+        if (du) { try { localStorage.setItem('kmr_discord', du); } catch(e){} }
+        var guestText = 'Estás como invitado. Para comprar debes iniciar sesión con Discord.';
+        if (status) { status.textContent = guestText; status.style.color = '#8fb0ff'; }
+        var sumD = qs('sumDiscord'); if (sumD) sumD.textContent = 'Invitado (sin vincular)';
+        refreshLoginLink();
+        fetch(WORKER + '/api/me', { credentials: 'include' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+          if (d && d.logged && d.user) {
+            var name = d.user.username || d.user.email || ('Discord ' + d.user.discord_id);
+            try { localStorage.setItem('kmr_discord', name); } catch(e){}
+            if (status) { status.textContent = 'Conectado como ' + name + '. Ya puedes comprar y la key se vincula a esta cuenta.'; status.style.color = '#76e8b0'; }
+            if (sumD) sumD.textContent = name;
+            if (loginBtn) {
+              loginBtn.setAttribute('data-logged', '1');
+              loginBtn.textContent = 'Sesión: ' + (name.length > 16 ? name.slice(0,16) + '?' : name);
+              loginBtn.href = WORKER + '/cuenta';
+              loginBtn.target = '_blank';
+              loginBtn.classList.remove('btn-primary'); loginBtn.classList.add('btn-ghost');
+            }
+          } else {
+            if (status) { status.textContent = guestText; status.style.color = '#8fb0ff'; }
+          }
+        }).catch(function(){});
       }
-    }).catch(function(){ status.textContent='Est?s como invitado. Para comprar debes iniciar sesi?n con Discord.'; });
-      }
-      var hash=(location.hash||'').toLowerCase(); var match=hash.match(/plan=(daily|weekly|monthly|lifetime)/);
-      selectPlan(match ? match[1] : 'daily', false);
+      var match = (location.hash || '').toLowerCase().match(/plan=(daily|weekly|monthly|lifetime)/);
+      var initKey = currentPlanKey();
+      selectPlan(initKey, false);
       loadDiscord();
     })();
   </script>
